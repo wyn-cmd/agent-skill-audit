@@ -25,6 +25,9 @@ class Rule:
     # One audit check.
 
     def __init__(self, rule_id, title, severity, patterns, scopes, advice):
+        # Reject unknown severities early so ranking lookups never fail later.
+        if severity not in SEVERITY_RANK:
+            raise ValueError(f"unknown severity: {severity!r}")
         self.rule_id = rule_id
         self.title = title
         self.severity = severity
