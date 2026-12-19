@@ -80,6 +80,9 @@ def render(report, min_severity):
 
 def main(argv=None):
     parser = build_parser()
+    # Wrap a lone string so the parser does not read it as a sequence of characters
+    if isinstance(argv, str):
+        argv = [argv]
     args = parser.parse_args(argv)
 
     if args.list_rules:
